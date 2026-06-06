@@ -1,0 +1,59 @@
+====================================================================================
+E2 — CREDIBILITY GATE: three-limit recovery + isostatic design rule
+   seed = 20260606
+====================================================================================
+
+[A] Barooah recovery — lattice BLUE error vs distance (extended phase)
+
+    d |    L |  expected |  measured |  rate p |  r2_lin |  r2_log |  r2_sat
+   ----------------------------------------------------------------------------
+    1 |  251 |    linear |    linear |    0.00 |   1.000 |   0.843 |   0.378  OK
+    2 |  121 |       log |       log |   -0.84 |   0.906 |   0.997 |   0.790  OK
+    3 |   27 |   bounded |   bounded |   -1.80 |   0.841 |   0.959 |   0.999  OK
+
+[B] Sinopoli recovery — intermittent-injection critical probability
+
+      a | gamma_c=1-1/a^2 |  empirical |   |err|
+   ------------------------------------------------
+    1.2 |          0.3056 |     0.3200 |  0.0144  OK
+    1.5 |          0.5556 |     0.5600 |  0.0044  OK
+    2.0 |          0.7500 |     0.7600 |  0.0100  OK
+    3.0 |          0.8889 |     0.9000 |  0.0111  OK
+
+[C] Isostatic design rule — bounded iff m>=2d, but CRB fixed point exists for m>d
+
+    d  m |  2d | CRB s* (m>d) | diverge frac |    stat tr | regime
+   --------------------------------------------------------------------------
+    2  2 |   4 |          inf |         1.00 |        inf | under-determined / diverges
+    2  3 |   4 |        2.000 |         1.00 |        inf | *** GDOP-GAP (OK yet diverges) ***
+    2  4 |   4 |        1.000 |         0.00 |     10.998 | extended (bounded)
+    2  5 |   4 |        0.667 |         0.00 |      2.419 | extended (bounded)
+    2  6 |   4 |        0.500 |         0.00 |      1.452 | extended (bounded)
+      -> first bounded m = 4  (isostatic 2d = 4): OK
+
+    3  3 |   6 |          inf |         1.00 |        inf | under-determined / diverges
+    3  4 |   6 |        3.000 |         1.00 |        inf | *** GDOP-GAP (OK yet diverges) ***
+    3  5 |   6 |        1.500 |         0.83 |        inf | *** GDOP-GAP (OK yet diverges) ***
+    3  6 |   6 |        1.000 |         0.00 |     30.600 | extended (bounded)
+    3  7 |   6 |        0.750 |         0.00 |      5.811 | extended (bounded)
+    3  8 |   6 |        0.600 |         0.00 |      3.423 | extended (bounded)
+      -> first bounded m = 6  (isostatic 2d = 6): OK
+
+[D] Lemma-B cross-check — gamma_hom vs linearized Lyapunov
+
+     (d,m) |  gamma_hom |  lin Lyap | sign
+   ------------------------------------------
+    (2, 2) |     1.2643 |    1.2451 | match
+    (2, 3) |     0.0935 |    0.1190 | match
+    (3, 4) |     0.6235 |    0.6368 | match
+    (3, 5) |     0.0559 |    0.0524 | match
+
+====================================================================================
+VERDICT
+====================================================================================
+  [A] Barooah  1D-lin/2D-log/3D-bdd : PASS
+  [B] Sinopoli gamma_c = 1 - 1/a^2  : PASS
+  [C] Isostatic m*=2d + GDOP gap    : PASS
+------------------------------------------------------------------------------------
+  E2 GATE: PASS — credibility spine stands.
+====================================================================================

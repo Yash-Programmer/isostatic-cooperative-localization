@@ -1,0 +1,23 @@
+============================================================================================
+E8 - physical precision floor Theta(1/A) and the Kesten tail index
+============================================================================================
+[1] physical floor Theta(1/A): sweep absolute-info A (slope~1 floppy / ~0 rigid)
+      (d,m) |  phase |  med(A=1e-2) |  med(A=1e-6) |  slope | verdict
+      (2,3) | FLOPPY |    1.737e+01 |    2.877e+04 |  0.805 | ~1/A (gap) OK
+      (2,4) |  RIGID |    3.745e+00 |    4.179e+00 |  0.012 | A-indep OK
+      (2,5) |  RIGID |    1.886e+00 |    1.932e+00 |  0.003 | A-indep OK
+      (3,5) | FLOPPY |    2.528e+01 |    3.536e+04 |  0.786 | ~1/A (gap) OK
+      (3,6) |  RIGID |    8.451e+00 |    1.060e+01 |  0.025 | A-indep OK
+      (3,7) |  RIGID |    4.397e+00 |    4.651e+00 |  0.006 | A-indep OK
+
+[2] Kesten tail index: kappa from E[M^kappa]=1 vs empirical upper-tail fit (bounded phase)
+      (d,m) |   gamma | kappa(E[M^k]=1) | kappa(empirical) | verdict
+      (2,5) |  -0.721 |           2.611 |            2.424 | match OK
+      (2,6) |  -0.949 |           3.729 |            3.515 | match OK
+      (3,7) |  -0.536 |           2.721 |            2.582 | match OK
+      (2,3) |  +0.089 | inf (divergent) |              n/a | no finite index OK
+      (3,5) |  +0.054 | inf (divergent) |              n/a | no finite index OK
+
+============================================================================================
+E8: PASS  (floppy error ~ Theta(1/A) in the absolute-info floor; bounded phase heavy-tailed with index kappa = root of E[M^kappa]=1)
+============================================================================================

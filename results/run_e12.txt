@@ -1,0 +1,25 @@
+============================================================================================
+E12 - Theta(1/A) floor law: multi-decade A-scaling slope vs eps slope
+============================================================================================
+  A swept 1e-03..1e-11, numerical floor eps=1e-16 (<< A)
+
+  d=2 m=3 [FLOPPY]  full-range slope=0.960  eps-slope=1.000
+      windows (1/A):  [1e+03->1e+05] 0.824   [1e+05->1e+08] 0.978   [1e+08->1e+11] 1.000
+
+  d=2 m=5 [RIGID]  full-range slope=0.000  eps-slope=0.000
+      windows (1/A):  [1e+03->1e+05] 0.001   [1e+05->1e+08] 0.000   [1e+08->1e+11] 0.000
+
+  d=3 m=5 [FLOPPY]  full-range slope=0.923  eps-slope=1.000
+      windows (1/A):  [1e+03->1e+05] 0.743   [1e+05->1e+08] 0.938   [1e+08->1e+11] 0.995
+
+  d=3 m=7 [RIGID]  full-range slope=0.000  eps-slope=0.000
+      windows (1/A):  [1e+03->1e+05] 0.001   [1e+05->1e+08] 0.000   [1e+08->1e+11] 0.000
+
+  Reading: the floppy A-slope rises to 1 in the deepest decade and equals the eps
+  slope (A and eps are the same per-node floor); the rigid slope is 0. The earlier
+  0.8 was a finite-range two-point artifact. Floppy error is Theta(1/A); rigid is
+  A-independent.
+
+============================================================================================
+E12: PASS  (Theta(1/A) confirmed asymptotically; reconciled with eps)
+============================================================================================

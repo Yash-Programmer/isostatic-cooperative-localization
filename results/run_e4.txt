@@ -1,0 +1,40 @@
+====================================================================================
+E4 — HEADLINE GATE: degree / geometry / anchor-density design rules
+   seed = 20260606
+====================================================================================
+
+[1] Degree provisioning — gamma(m), xi=1/gamma ; isostatic rule m>=2d
+
+    d | m=2:           m=3:           m=4:           m=5:           m=6:           m=7:           m=8:          
+    2 | +1.27[LOC]    +0.09[LOC]    -0.41[ext]    -0.72[ext]    -0.95[ext]    -1.13[ext]    -1.29[ext]   
+        -> gamma crosses 0 at m=4 (isostatic 2d=4): OK
+    3 | +24.49[LOC]   +2.00[LOC]    +0.62[LOC]    +0.05[LOC]    -0.29[ext]    -0.54[ext]    -0.73[ext]   
+        -> gamma crosses 0 at m=6 (isostatic 2d=6): OK
+
+[2] Geometric (GDOP) control — clustered dirs; next measurement placement
+
+    d  m | cone_cos | gamma m clustered | +1 clustered |   +1 PERP
+   ----------------------------------------------------------------------
+    2  3 |     0.92 |             0.150 |       -0.393 |    -0.533  OK
+        -> perp gain vs redundant: +0.139 ; perp reaches: extended
+    3  5 |     0.92 |             0.072 |       -0.285 |    -0.423  OK
+        -> perp gain vs redundant: +0.138 ; perp reaches: extended
+
+[3] Sparse-anchor density rho_a* = 1 - e^{-lam_ann} (bounds the MEAN error)
+
+    d  m | gamma (typ) |  lam_ann |  rho_a* | xi=1/gamma
+   --------------------------------------------------------
+    2  2 |       1.268 |   10.660 |   1.000 |        0.8
+    2  3 |       0.085 |    1.179 |   0.692 |       11.7
+    3  4 |       0.622 |    2.066 |   0.873 |        1.6
+    3  5 |       0.052 |    0.451 |   0.363 |       19.1
+
+====================================================================================
+VERDICT
+====================================================================================
+  [1] degree rule m>=2d (gamma crosses at isostatic) : PASS
+  [2] geometric control (perp beats redundant)       : PASS
+  [3] anchor-density rule rho_a*=1-e^-lam            : reported
+------------------------------------------------------------------------------------
+  E4 GATE: PASS — control + design rules deliver.
+====================================================================================

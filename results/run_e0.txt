@@ -1,0 +1,52 @@
+==============================================================================
+E0 (corrected) — exponential error growth in cooperative cascades?
+   order parameter gamma on the SCALE-HOMOGENEOUS map; seed=20260606
+==============================================================================
+
+[Sweep 1] gamma(d, m)   (gamma>0 => Anderson LOCALIZED; sanity: d=1,m=1 -> ~0)
+
+  d |            m=1 |            m=2 |            m=3 |            m=4 |            m=5
+----------------------------------------------------------------------------------------
+  1 | +0.000+-0.000[marg] | -0.693+-0.000[ext] | -1.099+-0.000[ext] | -1.386+-0.000[ext] | -1.609+-0.000[ext]
+  2 | +26.251+-0.007[LOC] | +1.270+-0.006[LOC] | +0.085+-0.003[LOC] | -0.412+-0.002[ext] | -0.722+-0.001[ext]
+  3 | +27.015+-0.003[LOC] | +24.496+-0.010[LOC] | +2.000+-0.007[LOC] | +0.626+-0.004[LOC] | +0.055+-0.003[LOC]
+
+[Sweep 2] Lemma-B check: gamma (trace) vs linearized-Jacobian Lyapunov
+
+   (d,m) |        gamma |     lin Lyap | sign-match
+----------------------------------------------------
+  (1, 1) |      +0.0000 |      -0.0000 | DIFFER
+  (1, 2) |      -0.6931 |      -0.6931 | yes
+  (2, 2) |      +1.2698 |      +1.2336 | yes
+  (2, 3) |      +0.0848 |      +0.1442 | yes
+  (3, 3) |      +2.0001 |      +1.9654 | yes
+  (3, 4) |      +0.6262 |      +0.6433 | yes
+
+[Sweep 3] transition by node degree m at fixed d (the disorder axis)
+
+  per dimension: smallest m with gamma<=0 (extended) = the 'mobility edge' m*
+   d=1: extended for m >= 1   (localized below)
+   d=2: extended for m >= 4   (localized below)
+   d=3: extended for m >= 6   (localized below)
+
+[Sweep 4] anchor injection opens the extended phase at a localized (d,m)
+
+   base localized case (d=2, m=2); sweep anchor A:
+         A | phase
+     0.000 | LOCALIZED (diverges)
+     0.010 | extended (bounded)
+     0.050 | extended (bounded)
+     0.200 | extended (bounded)
+     1.000 | extended (bounded)
+
+==============================================================================
+VERDICT
+==============================================================================
+sanity: gamma(d=1,m=1) = +0.0000  (must be ~0 / Barooah-linear): OK
+non-degenerate LOCALIZED (gamma>0, m>=d): [(2, 2), (2, 3), (3, 3), (3, 4), (3, 5)]
+
+  -> PASS: a genuine exponential (Anderson) localized phase exists for
+     low-degree cooperative cascades in d>=2, BEYOND Barooah polynomial.
+     Degree m (geometry/GDOP) is the disorder axis; a mobility edge m* exists.
+  GATE: PASS  (full thesis viable).
+==============================================================================

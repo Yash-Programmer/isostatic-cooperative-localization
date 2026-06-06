@@ -1,0 +1,34 @@
+================================================================================
+E5 — robustness: disorder mechanism, heterogeneity, mobility
+   seed = 20260606
+================================================================================
+
+[1] Disorder-tuning (d=2): localization threshold m* vs geometric disorder delta
+
+    delta | m=2       m=3       m=4       m=5       m=6      |  m*
+     0.00 | +0.00    -0.41    -0.69    -0.92    -1.10   |  2
+     0.25 | +0.32    -0.17    -0.61    -0.84    -1.04   |  3
+     0.50 | +1.22    +0.07    -0.43    -0.73    -0.96   |  4
+     0.75 | +1.27    +0.09    -0.41    -0.72    -0.95   |  4
+     1.00 | +1.27    +0.09    -0.41    -0.72    -0.95   |  4
+      -> m* moves from ~d=2 (no disorder) to 2d=4 (full disorder): the isostatic edge is disorder-induced.
+
+[2] Heterogeneous degree — Poisson(m_mean) parents (d=2,3); transition persists
+
+    d | mbar=2      mbar=3      mbar=4      mbar=5      mbar=6      mbar=7      mbar=8     | m*~2d?
+    2 | +10.91     +5.27      +2.23      +0.51      -0.35      -0.82      -1.10     | m*=6 (no)
+    3 | +18.13     +11.41     +6.57      +3.34      +1.55      +0.42      -0.22     | m*=8 (no)
+
+[3] Mobility — per-hop drift inflation rho shifts gamma by 2 log rho (d=2)
+
+     rho  2log rho | m=3:gamma   m=4:gamma   m=5:gamma  
+    1.00     0.000 | +0.09      -0.41      -0.72     
+    1.10     0.191 | +0.28      -0.22      -0.53     
+    1.30     0.525 | +0.61      +0.11      -0.20     
+    1.60     0.940 | +1.03      +0.53      +0.22     
+      verify (d=2,m=4,rho=1.3): gamma_mobility=+0.1211  predicted=+0.1141  |err|=6.98e-03  CHECK
+
+================================================================================
+E5: PASS - robustness: disorder mechanism shown (m*: d->2d), transition survives
+    heterogeneous degree, and mobility shifts gamma by 2 log rho (to MC error).
+================================================================================

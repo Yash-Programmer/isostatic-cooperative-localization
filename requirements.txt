@@ -1,0 +1,11 @@
+# Reproducibility dependencies (pure NumPy/SciPy + Matplotlib for figures).
+#
+# The results in the paper were produced with Python 3.10.5 and the exact
+# versions: numpy==1.26.4, scipy==1.15.3, matplotlib==3.10.8.
+#
+# NumPy's PCG64 default_rng stream is stable across these versions, so the
+# fixed seed reproduces the numbers regardless of the exact patch release.
+# The floors below are the minimum compatible versions.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.6

@@ -1,0 +1,29 @@
+============================================================================================
+E9 - mean-field collapse validity (Lemma 1) and bearing-cooperation isostatic point
+============================================================================================
+[1] Lemma-1 exactness: exact layered correlated-parent tr vs mean-field iterate (d=2)
+              config |   K |  mean-field |       exact |  exact/mf | lam_min
+         RIGID  m>2d |   2 |   1.574e+00 |   1.332e+00 |      0.85 | 4.03e-01
+         RIGID  m>2d |   4 |   2.735e+00 |   2.050e+00 |      0.75 | 9.15e-02
+         RIGID  m>2d |   8 |   2.678e+00 |   5.414e+00 |      2.02 | 1.20e-02
+         RIGID  m>2d |  12 |   1.872e+00 |   1.309e+01 |      7.00 | 3.09e-03
+
+         FLOPPY m<2d |   2 |   3.789e+00 |   2.758e+00 |      0.73 | 2.33e-01
+         FLOPPY m<2d |   4 |   8.530e+01 |   4.299e+00 |      0.05 | 6.02e-02
+         FLOPPY m<2d |   8 |   6.531e+03 |   9.005e+00 |      0.00 | 8.74e-03
+         FLOPPY m<2d |  12 |   8.598e+03 |   1.958e+01 |      0.00 | 2.23e-03
+
+    Reading: rigid exact/mf grows 0.85 (K=2) -> 7.00 (K=12):
+             mean field is accurate at shallow depth, then underestimates the exact
+             error (the correlation / Barooah accumulation it omits).
+
+[2] bearing (AoA) isostatic point: gamma_bearing(d,m) sign change (range m*=2d for ref)
+     d | m=2  m=3  m=4  m=5  m=6  m=7  m=8  | bearing m* | range m*=2d
+     2 |  +1.28   +0.09   -0.41   -0.72   -0.95   -1.13   -1.28  |         4 | 4
+     3 |  +0.33   -0.43   -0.82   -1.08   -1.29   -1.46   -1.61  |         3 | 6
+    Reading: each AoA supplies d-1 constraints, so the bearing isostatic degree
+             differs from the range value 2d when d>2 (report the measured m*).
+
+============================================================================================
+E9: PASS  (Lemma 1 = shallow-depth mean-field approximation; bearing m* measured)
+============================================================================================

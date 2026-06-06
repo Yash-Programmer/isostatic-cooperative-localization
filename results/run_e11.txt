@@ -1,0 +1,26 @@
+============================================================================================
+E11 - isostatic degree m*=2d: rigorous bracket, continuous crossing, det. stability
+============================================================================================
+
+[A] Annealed certificate  E[M]=exp(lam_ann);  E[M]<1 => gamma<0 (bounded) rigorously
+     d |   m=2d-1     m=2d   m=2d+1  (entries are E[M], * = certified bounded)
+     2 |   8.755    0.832*   0.529*
+     3 |   1.534    0.874*   0.637*
+
+[B] Continuous fractional-degree crossing of gamma(x), expected in (2d-1, 2d)
+    d=2: gamma sign change at x = 3.089  CI[3.085,3.092]  in (2d-1,2d)=(3,4)? True  => smallest bounded integer = 4
+    d=3: gamma sign change at x = 5.081  CI[5.078,5.085]  in (2d-1,2d)=(5,6)? True  => smallest bounded integer = 6
+
+[C] Deterministic mean-geometry map Jacobian rho=d/m<1 (stable) vs random gamma
+     d   m | rho_det=d/m | gamma(random) | reading
+     2   3 |      0.6667 |       +0.0838 | det STABLE, random DIVERGENT (floppy)
+     3   5 |      0.6000 |       +0.0522 | det STABLE, random DIVERGENT (floppy)
+
+  Reading: d <= m* <= annealed crossing; the continuous threshold lies inside
+  (2d-1, 2d) so 2d is the smallest integer guaranteeing boundedness (certified at
+  2d via E[M]<1); the deterministic fixed point is linearly stable for all m>d while
+  the random cascade diverges below 2d -- the gap is annealed-vs-quenched.
+
+============================================================================================
+E11: PASS  (isostatic degree bracketed and continuously resolved)
+============================================================================================
